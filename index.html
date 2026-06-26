@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sequential Circuit Design Automation System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-window">
+    <div class="title-bar">
+      <div class="title-left">
+        <span class="chip-icon">▦</span>
+        <h1>Sequential Circuit Design Automation System</h1>
+      </div>
+      <div class="window-buttons">
+        <span>−</span>
+        <span>□</span>
+        <span>×</span>
+      </div>
+    </div>
+
+    <div class="page">
+      <section class="layout">
+        <aside class="panel input-panel">
+          <fieldset>
+            <legend>1. MODEL TYPE</legend>
+            <label><input type="radio" name="model" value="Mealy" checked> Mealy Model</label>
+            <label><input type="radio" name="model" value="Moore"> Moore Model</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>2. FLIP-FLOP TYPE</legend>
+            <label><input type="radio" name="ffType" value="JK" checked> JK Flip-Flop</label>
+            <label><input type="radio" name="ffType" value="D"> D Flip-Flop</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>3. STATE TABLE INPUT</legend>
+            <div class="caption">Input Variables</div>
+            <input id="inputVars" type="text" value="X">
+            <div class="caption">Output Variables</div>
+            <input id="outputVars" type="text" value="Z">
+
+            <div class="caption">State Table</div>
+            <div class="state-table-wrap">
+              <table id="stateTable">
+                <thead>
+                  <tr>
+                    <th>Present State</th>
+                    <th>X</th>
+                    <th>Next State</th>
+                    <th>Z</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+
+            <div class="button-grid">
+              <button id="addRow">Add Row</button>
+              <button id="clearTable">Clear Table</button>
+              <button id="loadExample">Load Example</button>
+            </div>
+          </fieldset>
+        </aside>
+
+        <section class="middle-stack">
+          <section class="panel output-panel">
+            <div class="panel-title">OUTPUT 1: FLIP-FLOP INPUT EQUATIONS</div>
+            <div class="panel-body">
+              <div class="caption">Flip-Flop Input Equations (Simplified)</div>
+              <div class="state-vars"><b>State Variables:</b> QA QB</div>
+              <table class="equation-table">
+                <thead>
+                  <tr>
+                    <th>Flip-Flop</th>
+                    <th>Input</th>
+                    <th>Equation</th>
+                  </tr>
+                </thead>
+                <tbody id="equationBody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="panel output-panel kmap-panel">
+            <div class="panel-body">
+              <div class="section-row">
+                <span>K-Map (Example)</span>
+                <label>Select <select id="kmapSelect"></select></label>
+              </div>
+              <div class="kmap-wrap">
+                <table class="kmap" id="kmapTable"></table>
+              </div>
+              <div id="kmapNote" class="note"></div>
+              <div id="formulaBox" class="formula"></div>
+            </div>
+          </section>
+        </section>
+
+        <section class="panel diagram-panel">
+          <div class="panel-title">OUTPUT 2: SEQUENTIAL CIRCUIT DIAGRAM</div>
+          <div class="panel-body">
+            <div class="student-line">
+              <span>姓名: <input id="studentName" value="莊書銘"></span>
+              <span>學號: <input id="studentId" value="1140558"></span>
+            </div>
+            <div class="tool-row">
+              <button>⌕</button>
+              <button>⊕</button>
+              <button>⊖</button>
+              <button>⛶</button>
+              <span></span>
+              <button>⇩</button>
+              <button>⬇</button>
+            </div>
+            <div class="diagram-box">
+              <svg id="diagram" viewBox="0 0 560 390" role="img" aria-label="Sequential Circuit Diagram"></svg>
+            </div>
+            <div id="diagramEquationSummary" class="diagram-equations"></div>
+            <div class="diagram-note">
+              <div>• Circuit diagram is generated based on simplified equations.</div>
+              <div>• Click on components for more details.</div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <div class="actions">
+        <button id="settings">⚙ Settings</button>
+        <button id="generate" class="primary">Generate</button>
+        <button id="exportReport">▧ Export Report</button>
+        <button id="about">ⓘ About</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
